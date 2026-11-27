@@ -15,9 +15,8 @@ def css_of(head):
 FONTS = re.search(r'^(.*?)<style>', open(f'{B}/home-head.html').read(), re.S).group(1)
 
 BASE_CSS = '''
-#header, .header-announcement-bar-wrapper, #sections, #footer-sections { display: none !important; }
+#siteWrapper, .header-announcement-bar-wrapper { display: none !important; }
 html, body { background: #0d0a1f !important; margin: 0; }
-#siteWrapper { min-height: 0 !important; padding: 0 !important; }
 .sn-block { color: #ece8ff; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
 .sn-block h1, .sn-block h2, .sn-block h3, .sn-block p { text-transform: none; letter-spacing: normal; }
 .sn-block a { text-decoration: none; border: 0; }
@@ -48,7 +47,7 @@ NEWS_CSS = '''
 '''
 MOVE_NEWS = '''<script>
 document.addEventListener('DOMContentLoaded', function () {
-  var nb = document.querySelector('#sections .newsletter-block, #sections .sqs-block-newsletter');
+  var nb = document.querySelector('#siteWrapper .newsletter-block, #siteWrapper .sqs-block-newsletter');
   var slot = document.getElementById('sn-news');
   if (!nb || !slot) return;
   slot.appendChild(nb);
