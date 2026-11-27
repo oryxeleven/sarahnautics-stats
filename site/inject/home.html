@@ -25,10 +25,17 @@ html, body { background: #0d0a1f !important; margin: 0; }
 #sn-news .newsletter-form-field-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 #sn-news input.newsletter-form-field-element { height: 48px !important; padding: 0 18px !important; border-radius: 999px !important; border: 1px solid #352b5e !important; background: #0d0a1f !important; color: #fff !important; font: 15px Inter, sans-serif !important; width: 100% !important; margin: 0 !important; }
 #sn-news .newsletter-form-button-wrapper { margin: 0 !important; flex: none; }
-#sn-news .newsletter-form-button-wrapper button { height: 48px !important; padding: 0 22px !important; border-radius: 999px !important; border: 0 !important; background: #ff4fa3 !important; color: #1a0612 !important; font: 700 15px Inter, sans-serif !important; width: auto !important; }
+#sn-news .newsletter-form-button-wrapper button { height: 48px !important; padding: 0 22px !important; border-radius: 999px !important; border: 0 !important; background: #ff4fa3 !important; color: #1a0612 !important; font: 700 15px Inter, sans-serif !important; width: auto !important; text-transform: none !important; letter-spacing: normal !important; }
 #sn-news .newsletter-form-footnote, #sn-news .newsletter-form-footnote p { color: #8a80b5 !important; font-size: 12px !important; width: 100%; margin: 0 !important; text-align: left !important; }
 #sn-news .form-submission-text, #sn-news .newsletter-form-success { color: #7ef0c0 !important; }
 @media (max-width: 760px) { #sn-news { padding: 8px 18px 40px; } #sn-news .newsletter-form-wrapper { padding: 22px 18px !important; } #sn-news .newsletter-form-body { flex-wrap: wrap; } #sn-news .newsletter-form-button-wrapper, #sn-news .newsletter-form-button-wrapper button { width: 100% !important; } }
+#sn-news .newsletter-form-fields-wrapper { display: block !important; width: auto !important; flex: 1 1 auto !important; min-width: 0; padding: 0 !important; margin: 0 !important; }
+#sn-news .newsletter-form-field-wrapper { display: block !important; width: 100% !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+#sn-news .newsletter-form-body { justify-content: flex-end; }
+#sn-news input.newsletter-form-field-element::placeholder { color: #8a80b5 !important; opacity: 1 !important; }
+@media (max-width: 760px) { #sn-news .newsletter-form-fields-wrapper { flex: 1 1 100% !important; } }
+#sn-news .newsletter-form-body { flex-direction: row !important; align-items: center !important; }
+@media (max-width: 760px) { #sn-news .newsletter-form-body { flex-direction: column !important; align-items: stretch !important; max-width: none !important; } }
 
 /* Squarespace's own header/footer are replaced by the page's own */
 #header, header.header, #footer-sections, footer.sections { display: none !important; }
