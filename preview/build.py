@@ -71,7 +71,8 @@ function walk(src, out, scope) {
       const one = a.value.match(ONE);
       if (a.name.startsWith('on') && one) {
         const fn = ev(one[1], scope);
-        if (typeof fn === 'function') el.addEventListener(a.name.slice(2), fn);
+        const evn = { doubleclick: 'dblclick' }[a.name.slice(2)] || a.name.slice(2);
+        if (typeof fn === 'function') el.addEventListener(evn, fn);
         continue;
       }
       el.setAttribute(a.name, interp(a.value, scope));
