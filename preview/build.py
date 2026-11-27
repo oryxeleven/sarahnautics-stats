@@ -1,10 +1,10 @@
-"""Builds a standalone, login-free preview of the Sarahnautics mockup (Main.dc.html)."""
-import re, shutil, os
+"""Builds a standalone, login-free preview of the Sarahnautics mockup pages (*.dc.html)."""
+import re, shutil, os, json
 from PIL import Image
 
-SRC = '/home/claude/sarah/canvas/project/Main.dc.html'
+PROJ = '/home/claude/sarah/canvas/project'
 OUT = '/home/claude/sarahnautics-stats/preview'
-os.makedirs(OUT + '/img', exist_ok=True)
+os.makedirs(OUT + '/img/gallery', exist_ok=True)
 
 BLOBS = {
     'd09a55b4d5ff9a7b2130e02c5da96e08': ('/home/claude/sarah/img/hero-2500.jpg', 'hero.jpg', None),
@@ -20,24 +20,16 @@ BLOBS = {
     '6b1b478a1a3a972eab620057767cce5a': ('/home/claude/sarah/logo/sarahnautics_logo.png', 'sarahnautics-logo.png', 360),
 }
 
-s = open(SRC).read()
+for f, bid in json.load(open('/home/claude/sarah/gallery/blobs.json')).items():
+    BLOBS[bid] = ('/home/claude/sarah/gallery/' + f, 'gallery/' + f, None)
+
 for bid, (src, name, w) in BLOBS.items():
     dst = f'{OUT}/img/{name}'
     if w:
-        im = Image.open(src)
-        im.thumbnail((w, w * 4))
-        if name.endswith('.png'):
-            im.save(dst, optimize=True)
-        else:
-            im.convert('RGB').save(dst, quality=84, optimize=True, progressive=True)
+        im = Image.open(src); im.thumbnail((w, w * 4))
+        im.save(dst, optimize=True) if name.endswith('.png') else im.convert('RGB').save(dst, quality=84, optimize=True, progressive=True)
     else:
         shutil.copy(src, dst)
-    s = s.replace(f'/_blob/{bid}', f'img/{name}')
-assert '/_blob/' not in s, re.findall(r'/_blob/\w+', s)
-
-helmet = re.search(r'<helmet>(.*?)</helmet>', s, re.S).group(1)
-body = re.search(r'</helmet>(.*?)</x-dc>', s, re.S).group(1)
-logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1)
 
 BASE = 'class DCLogic { constructor() { this.state = {}; } setState(p) { Object.assign(this.state, p); render(); } }'
 RUNTIME = r'''
@@ -92,30 +84,43 @@ function render() {
 render();
 '''
 
-html = f'''<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Sarahnautics — website redesign preview</title>
-<link rel="icon" href="img/sd-mark.png">
-{helmet}
-<style>
-.preview-bar{{font:500 12px/1.4 Inter,system-ui,sans-serif;background:#ff4fa3;color:#1a0612;text-align:center;padding:7px 12px}}
-</style>
-</head>
-<body>
-<div class="preview-bar">Design preview of a new sarahnautics.com — not the live site</div>
-<div id="root"></div>
-<template id="tpl">{body}</template>
-<script>
-{BASE}
-{logic}
-{RUNTIME}
-</script>
-</body>
-</html>
-'''
-open(f'{OUT}/index.html', 'w').write(html)
-print('ok', len(html))
+
+def build(src_name, out_name, title):
+    s = open(f'{PROJ}/{src_name}').read()
+    for bid, (src, name, w) in BLOBS.items():
+        s = s.replace(f'/_blob/{bid}', f'img/{name}')
+    assert '/_blob/' not in s, re.findall(r'/_blob/\\w+', s)
+    helmet = re.search(r'<helmet>(.*?)</helmet>', s, re.S).group(1)
+    body = re.search(r'</helmet>(.*?)</x-dc>', s, re.S).group(1)
+    logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1)
+    html = f'''<!doctype html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{title}</title>
+    <link rel="icon" href="img/sd-mark.png">
+    {helmet}
+    <style>
+    .preview-bar{{font:500 12px/1.4 Inter,system-ui,sans-serif;background:#ff4fa3;color:#1a0612;text-align:center;padding:7px 12px}}
+    </style>
+    </head>
+    <body>
+    <div class="preview-bar">Design preview of a new sarahnautics.com — not the live site</div>
+    <div id="root"></div>
+    <template id="tpl">{body}</template>
+    <script>
+    {BASE}
+    {logic}
+    {RUNTIME}
+    </script>
+    </body>
+    </html>
+    '''
+    
+    open(f'{OUT}/{out_name}', 'w').write(html)
+    print('built', out_name, len(html))
+
+build('Main.dc.html', 'index.html', 'Sarahnautics — website redesign preview')
+build('Gallery.dc.html', 'gallery.html', 'Gallery — Sarahnautics redesign preview')
