@@ -1,0 +1,109 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+#header, .header-announcement-bar-wrapper, #sections, #footer-sections { display: none !important; }
+html, body { background: #0d0a1f !important; margin: 0; }
+#siteWrapper { min-height: 0 !important; padding: 0 !important; }
+.sn-block { color: #ece8ff; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+.sn-block h1, .sn-block h2, .sn-block h3, .sn-block p { text-transform: none; letter-spacing: normal; }
+.sn-block a { text-decoration: none; border: 0; }
+.sn-block *, .sn-block *::before, .sn-block *::after { box-sizing: border-box; }
+.sn-block img { max-width: 100%; }
+.sn-block button { font-family: inherit; }
+#sn-root [id] { scroll-margin-top: 80px; }
+
+/* Squarespace's own header/footer are replaced by the page's own */
+#header, header.header, #footer-sections, footer.sections { display: none !important; }
+html, body { background: #0d0a1f !important; }
+.page-section:has(.sn-block) { padding: 0 !important; min-height: 0 !important; background: #0d0a1f !important; }
+.page-section:has(.sn-block) .section-background { display: none !important; }
+.page-section:has(.sn-block) .content-wrapper, .page-section:has(.sn-block) .content { padding: 0 !important; max-width: none !important; width: 100% !important; }
+.page-section:has(.sn-block) .sqs-layout, .page-section:has(.sn-block) .sqs-row, .page-section:has(.sn-block) .row, .page-section:has(.sn-block) .col { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+.page-section:has(.sn-block) .sqs-block { padding: 0 !important; }
+#siteWrapper, #page, #sections, .page-section:has(.sn-block), .page-section:has(.sn-block) * { overflow: visible; }
+.sn-block { color: #ece8ff; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.sn-block h1, .sn-block h2, .sn-block h3, .sn-block p { text-transform: none; letter-spacing: normal; }
+.sn-block a { text-decoration: none; border: 0; }
+.sn-block *, .sn-block *::before, .sn-block *::after { box-sizing: border-box; }
+.sn-block img { max-width: 100%; }
+#sn-root [id] { scroll-margin-top: 80px; }
+
+@media (max-width:760px){.lb-arrow{display:none !important}.masonry{columns:2 !important;column-gap:8px !important}.masonry button{margin-bottom:8px !important;border-radius:10px !important}}#sn-root a{color:#ff6fb5;text-decoration:none}a:hover{color:#ffa3d1}
+.only-phone{display:none !important}
+.map-frame button{opacity:.75;transition:opacity .15s}.map-frame button:hover{opacity:1}
+@media (max-width:760px){
+.only-wide{display:none !important}
+.only-phone{display:flex !important}
+.wrap{padding-left:18px !important;padding-right:18px !important}
+.hero-h{font-size:38px !important}
+.sec-h{font-size:28px !important}
+.hdr{gap:10px !important}
+.brand{font-size:15px !important;gap:8px !important}
+.brand img{height:24px !important}
+.cta{height:36px !important;padding:0 14px !important;font-size:13px !important}
+.cta{display:none !important}
+.map-card{padding:8px !important}
+.map-pop{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;width:auto !important;max-width:none !important;margin:8px 0 0 !important;box-shadow:none !important}
+.hero-shade{background:linear-gradient(180deg,rgba(13,10,31,.35) 0%,rgba(13,10,31,.82) 38%,rgba(13,10,31,.92) 70%,#0d0a1f 100%) !important}
+.gal{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.mosaic{height:440px !important}
+}
+</style>
+<div class="sn-block" id="sn-page"><div id="sn-root">
+
+<div style="min-height:100vh;background:#0d0a1f;color:#ece8ff;font-family:Inter,system-ui,sans-serif">
+<header style="position:sticky;top:0;z-index:5;background:rgba(13,10,31,.92);border-bottom:1px solid #251e44">
+<div class="wrap hdr" style="max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:32px">
+<a href="/" class="brand" style="display:inline-flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;letter-spacing:.06em;color:#fff;white-space:nowrap"><img src="https://oryxeleven.github.io/sarahnautics-stats/site/img/sd-mark.png" alt="" style="height:30px;width:auto;display:block">SARAHNAUTICS</a>
+<nav class="only-wide" style="display:flex;gap:26px;font-size:14px;font-weight:500">
+<a href="/#map" style="color:#c9c1ea">Flight map</a><a href="/#kit" style="color:#c9c1ea">Media kit</a><a href="/#about" style="color:#c9c1ea">About</a><a href="/gallery" style="color:#c9c1ea">Gallery</a><a href="https://sarahnautics.myspreadshop.com/" style="color:#c9c1ea">Merch</a>
+</nav>
+<div style="flex:1"></div>
+<a href="/#contact" class="cta" style="display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;background:#ff4fa3;color:#1a0612;font-weight:700;font-size:14px;white-space:nowrap">Work with Sarah</a>
+<button class="only-phone menu-btn" aria-label="Menu" style="width:42px;height:42px;align-items:center;justify-content:center;border:1px solid #352b5e;border-radius:999px;background:none;color:#ece8ff;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+
+</header>
+<main>
+<section class="wrap" style="max-width:1280px;margin:0 auto;padding:64px 32px 8px">
+<a href="/#gallery" style="font-size:14px;color:#a99fd0">← Back to home</a>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#ff8cc6;margin:22px 0 10px">GALLERY</div>
+<h1 class="sec-h" style="margin:0 0 14px;font-family:Unbounded,sans-serif;font-weight:800;font-size:44px;color:#fff">Photos of Sarah</h1>
+<p style="margin:0;max-width:620px;font-size:16px;line-height:1.6;color:#c9c1ea">Headshots, her Cirrus SR22 N89SN, and aviation events. Tap any photo to see it larger. For press photos, contact Scott Kaufman at Buchwald.</p>
+</section>
+
+<section class="wrap" style="max-width:1280px;margin:0 auto;padding:40px 32px 8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:26px;color:#fff">Headshots</h2>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a99fd0">Shani Hadjian Photography</span>
+</div>
+<div class="masonry" style="columns:3 260px;column-gap:12px">
+<button aria-label="View larger: Headshot of Sarah Daniels" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/38e2a03e-71d9-4e8d-94e7-4904443dc979/SarahDaniels_1.jpg?format=1500w" alt="Headshot of Sarah Daniels" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button><button aria-label="View larger: Headshot of Sarah Daniels" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1845248f-50b0-439c-a0a9-f38ce94bf09e/SarahDaniels_4.jpg?format=1500w" alt="Headshot of Sarah Daniels" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button><button aria-label="View larger: Headshot of Sarah Daniels" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/4b2446c9-884c-47c4-86cb-e1b55eee7d25/SarahDaniels_4.jpg?format=1500w" alt="Headshot of Sarah Daniels" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button><button aria-label="View larger: Headshot of Sarah Daniels" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/f65f1bcc-113a-48a8-8ec9-96da79b86f8b/SarahDaniels_2.jpg?format=1500w" alt="Headshot of Sarah Daniels" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button><button aria-label="View larger: Headshot of Sarah Daniels" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/a971f813-87c2-4265-997e-7ef57795eb10/SarahDaniels_5.jpg?format=1500w" alt="Headshot of Sarah Daniels" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button><button aria-label="View larger: Headshot of Sarah Daniels" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/8c5c6df8-5fc7-40bc-b1dd-edfdc359f3ba/SarahDaniels_3.jpg?format=1500w" alt="Headshot of Sarah Daniels" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button>
+</div>
+</section>
+
+<section class="wrap" style="max-width:1280px;margin:0 auto;padding:40px 32px 8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:26px;color:#fff">Candids</h2>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a99fd0">Flying, hangars and events</span>
+</div>
+<div class="masonry" style="columns:3 260px;column-gap:12px">
+<button aria-label="View larger: Sarah beside her Cirrus SR22 N89SN with the doors open, in a purple-lit hangar" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/5b3b8c2c-3968-40b4-9709-12e2e2ca63fa/compressedImage-3.jpeg?format=1500w" alt="Sarah beside her Cirrus SR22 N89SN with the doors open, in a purple-lit hangar" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button><button aria-label="View larger: Sarah seated on the wing of N89SN in the hangar" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/37fdefba-4cce-43a0-a05f-2cbfaff99b10/compressedImage-2.jpeg?format=1500w" alt="Sarah seated on the wing of N89SN in the hangar" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button><button aria-label="View larger: Sarah with her pink and purple Cirrus SR22, N89SN" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/386c7c28-1f67-4f2b-8a1e-9ed83bb4cc8d/compressedImage-4.jpeg?format=1500w" alt="Sarah with her pink and purple Cirrus SR22, N89SN" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 844"></button><button aria-label="View larger: Sarah sitting on the wing of N89SN" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/22eabf73-5eec-4bf3-89e0-99931f775edd/compressedImage.jpeg?format=1500w" alt="Sarah sitting on the wing of N89SN" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 844"></button><button aria-label="View larger: Sarah on the wing of a teal Cirrus" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786347-0F4PZBBT80C2X9WSNQ20/SignatureAviationFOB-01690.jpg?format=1500w" alt="Sarah on the wing of a teal Cirrus" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button><button aria-label="View larger: Sarah with friends at a Signature Aviation event" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786409-E5DE58Q9PVK5IBZLMQX4/SignatureAviationVIP-00514.jpg?format=1500w" alt="Sarah with friends at a Signature Aviation event" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1024 / 683"></button><button aria-label="View larger: Sarah and friends in front of a private jet at Signature Aviation" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786362-66O9084HL8TAU0GEYQ92/SignatureAviationD2Selects-00672.jpg?format=1500w" alt="Sarah and friends in front of a private jet at Signature Aviation" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1024 / 683"></button><button aria-label="View larger: Raising a toast at a Signature Aviation event" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786316-SIHJM4Z1HC4DFDLTI6Z6/SignatureAviationD1Selects-00503.jpg?format=1500w" alt="Raising a toast at a Signature Aviation event" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1024 / 683"></button><button aria-label="View larger: Sarah sitting on the wing of a teal Cirrus" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786424-QFK0PYQCGTYVQYHLH8SB/SignatureAviationFOB-01696.jpg?format=1500w" alt="Sarah sitting on the wing of a teal Cirrus" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1500 / 2250"></button><button aria-label="View larger: Sarah and a friend with a pink and purple plane on the ramp" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786377-NTCFJL4WBEYWMXJXF2IO/SignatureAviationFOB-00549.jpg?format=1500w" alt="Sarah and a friend with a pink and purple plane on the ramp" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1024 / 1536"></button><button aria-label="View larger: Sarah on the ramp beside a teal Cirrus" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786469-DT9DK0US9I1Q654IHTQ3/SignatureAviationFOB-01682.jpg?format=1500w" alt="Sarah on the ramp beside a teal Cirrus" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1024 / 1536"></button><button aria-label="View larger: Sarah at a Signature Aviation event" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786331-H8FF3XILS7U5SRBO5UB7/SignatureAviationD2Selects-02843.jpg?format=1500w" alt="Sarah at a Signature Aviation event" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1024 / 683"></button><button aria-label="View larger: Sarah speaking on a panel at Signature Aviation" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786439-1CRND7F52YFZV5EIDEVX/SignatureAviationD2Selects-03152.jpg?format=1500w" alt="Sarah speaking on a panel at Signature Aviation" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:1024 / 683"></button><button aria-label="View larger: Sarah in a black leather jacket" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786300-2YJYB63QNO290LX4BMWN/casual1.jpg?format=1500w" alt="Sarah in a black leather jacket" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:700 / 467"></button><button aria-label="View larger: Sarah getting ready backstage" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786455-ZY62JRVMIG9XETF6PG72/56641415_10158087646912289_163504586005413888_n.jpg?format=1500w" alt="Sarah getting ready backstage" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:640 / 855"></button><button aria-label="View larger: Sarah during her Twitch streaming years" style="display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#171230;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden"><img src="https://images.squarespace-cdn.com/content/v1/69022349beca2d76f47d36f9/1761747786393-6B8TK5GWPX2CKMYUZJBY/SDtwitch.jpg?format=1500w" alt="Sarah during her Twitch streaming years" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:700 / 875"></button>
+</div>
+</section>
+
+<section class="wrap" style="max-width:1280px;margin:0 auto;padding:40px 32px 72px;text-align:center">
+<a href="/#contact" style="display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;background:#ff4fa3;color:#1a0612;font-weight:700">Work with Sarah</a>
+</section>
+</main>
+<footer style="border-top:1px solid #251e44">
+<div class="wrap" style="max-width:1280px;margin:0 auto;padding:36px 32px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+<span></span>
+<span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#8a80b5"><img src="https://oryxeleven.github.io/sarahnautics-stats/site/img/sd-mark.png" alt="" style="height:22px;width:auto;display:block">© 2026 Sarahnautics</span>
+</div>
+</footer>
+
+</div>
+
+</div></div>
+<script src="https://oryxeleven.github.io/sarahnautics-stats/site/gallery.js?v=47feba2" defer></script>
