@@ -23,7 +23,7 @@ a{color:#ff6fb5;text-decoration:none}a:hover{color:#ffa3d1}
 .brand{font-size:15px !important;gap:8px !important}
 .brand img{height:24px !important}
 .cta{height:36px !important;padding:0 14px !important;font-size:13px !important}
-.menu-btn{display:none !important}
+.cta{display:none !important}
 .hero-shade{background:linear-gradient(180deg,rgba(13,10,31,.35) 0%,rgba(13,10,31,.82) 38%,rgba(13,10,31,.92) 70%,#0d0a1f 100%) !important}
 .gal{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 .mosaic{height:440px !important}
@@ -44,12 +44,22 @@ a{color:#ff6fb5;text-decoration:none}a:hover{color:#ffa3d1}
 <div class="wrap hdr" style="max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:32px">
 <a href="#" class="brand" style="display:inline-flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;letter-spacing:.06em;color:#fff;white-space:nowrap"><img src="img/sd-mark.png" alt="" style="height:30px;width:auto;display:block">SARAHNAUTICS</a>
 <nav class="only-wide" style="display:flex;gap:26px;font-size:14px;font-weight:500">
-<a href="#map" style="color:#c9c1ea">Flight map</a><a href="#kit" style="color:#c9c1ea">Media kit</a><a href="#about" style="color:#c9c1ea">About</a><a href="#" style="color:#c9c1ea">Gallery</a><a href="https://sarahnautics.myspreadshop.com/" style="color:#c9c1ea">Merch</a>
+<a href="#map" style="color:#c9c1ea">Flight map</a><a href="#kit" style="color:#c9c1ea">Media kit</a><a href="#about" style="color:#c9c1ea">About</a><a href="#gallery" style="color:#c9c1ea">Gallery</a><a href="https://sarahnautics.myspreadshop.com/" style="color:#c9c1ea">Merch</a>
 </nav>
 <div style="flex:1"></div>
 <a href="#contact" class="cta" style="display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;background:#ff4fa3;color:#1a0612;font-weight:700;font-size:14px;white-space:nowrap">Work with Sarah</a>
-<button class="only-phone menu-btn" aria-label="Menu" style="width:42px;height:42px;align-items:center;justify-content:center;border:1px solid #352b5e;border-radius:999px;background:none;color:#ece8ff;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<button class="only-phone menu-btn" aria-label="Menu" onClick="{{toggleMenu}}" style="width:42px;height:42px;align-items:center;justify-content:center;border:1px solid #352b5e;border-radius:999px;background:none;color:#ece8ff;flex:none"><sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button>
 </div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav class="only-phone" style="flex-direction:column;padding:4px 18px 20px;background:#0d0a1f">
+<a href="#map" onClick="{{closeMenu}}" style="display:block;padding:14px 4px;border-bottom:1px solid #251e44;color:#ece8ff;font-weight:600;font-size:16px">Flight map</a>
+<a href="#kit" onClick="{{closeMenu}}" style="display:block;padding:14px 4px;border-bottom:1px solid #251e44;color:#ece8ff;font-weight:600;font-size:16px">Media kit</a>
+<a href="#about" onClick="{{closeMenu}}" style="display:block;padding:14px 4px;border-bottom:1px solid #251e44;color:#ece8ff;font-weight:600;font-size:16px">About</a>
+<a href="#gallery" onClick="{{closeMenu}}" style="display:block;padding:14px 4px;border-bottom:1px solid #251e44;color:#ece8ff;font-weight:600;font-size:16px">Gallery</a>
+<a href="https://sarahnautics.myspreadshop.com/" style="display:block;padding:14px 4px;border-bottom:1px solid #251e44;color:#ece8ff;font-weight:600;font-size:16px">Merch</a>
+<a href="#contact" onClick="{{closeMenu}}" style="display:flex;align-items:center;justify-content:center;margin-top:16px;height:48px;border-radius:999px;background:#ff4fa3;color:#1a0612;font-weight:700">Work with Sarah</a>
+</nav>
+</sc-if>
 </header>
 
 <section style="position:relative;overflow:hidden">
@@ -218,7 +228,7 @@ a{color:#ff6fb5;text-decoration:none}a:hover{color:#ffa3d1}
 </div>
 </section>
 
-<section class="wrap" style="max-width:1280px;margin:0 auto;padding:72px 32px 24px">
+<section id="gallery" class="wrap" style="max-width:1280px;margin:0 auto;padding:72px 32px 24px">
 <div class="gal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
 <img src="img/hangar.jpg" alt="Sarah with N89SN in the hangar" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px">
 <img src="img/event.jpg" alt="Sarah at a private aviation event" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px">
@@ -301,6 +311,9 @@ class Component extends DCLogic {
     const counts = { All: [278, 'airports'], N89SN: [76, 'airports in N89SN'], N123PC: [202, 'airports in N123PC'] };
     return {
       total: s.stats ? fmt(s.stats.total) : '630.3K', updated, airportList,
+      menuOpen: !!s.menu, menuClosed: !s.menu,
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      closeMenu: () => setTimeout(() => this.setState({ menu: false }), 0),
       dots, sel, close: () => this.setState({ sel: null }),
       mapCount: counts[plane][0], mapLabel: counts[plane][1],
       planes,
