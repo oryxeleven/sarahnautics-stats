@@ -26,6 +26,7 @@ a{color:#ff6fb5;text-decoration:none}a:hover{color:#ffa3d1}
 .cta{height:36px !important;padding:0 14px !important;font-size:13px !important}
 .cta{display:none !important}
 .map-card{padding:8px !important}
+.map-pop{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;width:auto !important;max-width:none !important;margin:8px 0 0 !important;box-shadow:none !important}
 .hero-shade{background:linear-gradient(180deg,rgba(13,10,31,.35) 0%,rgba(13,10,31,.82) 38%,rgba(13,10,31,.92) 70%,#0d0a1f 100%) !important}
 .gal{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 .mosaic{height:440px !important}
@@ -296,7 +297,7 @@ class Component extends DCLogic {
     const pts = () => (self._pts = self._pts || new Map());
     const mapDown = (e) => {
       if (e.target.closest && e.target.closest('button, a, .map-pop')) return;
-      const el = e.currentTarget, rc = el.getBoundingClientRect();
+      const el = e.currentTarget, b = el.getBoundingClientRect(), rc = { left: b.left, top: b.top, width: b.width, height: b.width * H / W };
       pts().set(e.pointerId, { x: e.clientX, y: e.clientY });
       self._g = { el, rc, z0: z, cur: z, moved: false, start: new Map(pts()) };
     };
@@ -339,9 +340,13 @@ class Component extends DCLogic {
         const d = Math.hypot((sx - fx) / 100 * g.rc.width, (sy - fy) / 100 * g.rc.height);
         if (d < bd) { bd = d; best = i; }
       });
-      if (best != null && bd <= (e.pointerType === 'mouse' ? 12 : 22)) self.setState({ sel: best });
+      if (best != null && bd <= (e.pointerType === 'mouse' ? 12 : 22)) {
+        const r = P[best], sx = r[3] / W * 100 * z.k + z.x, sy = r[4] / H * 100 * z.k + z.y;
+        const edge = sx < 18 || sx > 82 || sy < 18 || sy > 82;
+        self.setState(z.k > 1 && edge ? { sel: best, zoom: clamp({ k: z.k, x: 50 - r[3] / W * 100 * z.k, y: 50 - r[4] / H * 100 * z.k }) } : { sel: best });
+      }
     };
-    const mapDbl = (e) => { if (e.target.closest && e.target.closest('button, a, .map-pop')) return; const rc = e.currentTarget.getBoundingClientRect(); zoomAt(z.k * 2, (e.clientX - rc.left) / rc.width * 100, (e.clientY - rc.top) / rc.height * 100); };
+    const mapDbl = (e) => { if (e.target.closest && e.target.closest('button, a, .map-pop')) return; const b = e.currentTarget.getBoundingClientRect(), rc = { left: b.left, top: b.top, width: b.width, height: b.width * H / W }; zoomAt(z.k * 2, (e.clientX - rc.left) / rc.width * 100, (e.clientY - rc.top) / rc.height * 100); };
     const shown = P.map((r, i) => ({ r, i })).filter(({ r }) => plane === 'All' || (plane === 'N89SN') === (r[2] === 1));
     shown.sort((a, b) => (a.i === selId) - (b.i === selId));
     const dots = shown.map(({ r, i }) => {
@@ -351,10 +356,10 @@ class Component extends DCLogic {
     });
     let sel = false;
     if (selId != null && P[selId]) {
-      const r = P[selId], left = r[3] / 975 * 100 * z.k + z.x, top = r[4] / 610 * 100 * z.k + z.y;
+      const r = P[selId], left = Math.max(4, Math.min(88, r[3] / 975 * 100 * z.k + z.x)), top = Math.max(6, Math.min(94, r[4] / 610 * 100 * z.k + z.y));
       const yt = r[5] && r[5].indexOf('youtube') >= 0;
       sel = { name: r[1], meta: (r[0] ? '#' + r[0] + ' · ' : '') + (r[2] ? 'N89SN' : 'N123PC'), url: r[5] || '', noVideo: !r[5], watch: yt ? 'Watch on YouTube' : 'Watch on Instagram',
-        box: 'position:absolute;z-index:2;width:240px;max-width:70%;box-sizing:border-box;padding:14px;border-radius:14px;background:#171230;border:1px solid #4a3d80;box-shadow:0 18px 40px rgba(0,0,0,.5);' + (left > 60 ? 'right:' + (100 - left + 2) + '%;' : 'left:' + (left + 2) + '%;') + (top > 55 ? 'bottom:' + (100 - top + 2) + '%;' : 'top:' + (top + 2) + '%;') };
+        box: 'position:absolute;z-index:4;width:240px;max-width:70%;box-sizing:border-box;padding:14px;border-radius:14px;background:#171230;border:1px solid #4a3d80;box-shadow:0 18px 40px rgba(0,0,0,.5);' + (left > 60 ? 'right:' + (100 - left + 2) + '%;' : 'left:' + (left + 2) + '%;') + (top > 55 ? 'bottom:' + (100 - top + 2) + '%;' : 'top:' + (top + 2) + '%;') };
     }
     if (!this._statsAsked) {
       this._statsAsked = true;
