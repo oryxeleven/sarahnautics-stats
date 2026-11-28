@@ -18,9 +18,9 @@
  */
 (function () {
   var PAGES = window.SC_PAGES || { photos: '/site-photos', text: '/site-text' };
-  var KEY = 'sc:' + location.hostname + ':v1';
+  var KEY = 'sc:' + location.hostname + ':v2';
   var listeners = [];
-  var SC = window.SiteContent = { data: null, onChange: onChange, patch: patch, photo: photo, photos: photos, text: text, lines: lines, url: url };
+  var SC = window.SiteContent = { data: null, onChange: onChange, patch: patch, links: function (f) { return linksOf(f); }, photo: photo, photos: photos, text: text, lines: lines, url: url };
 
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
   function clean(src) { return String(src || '').split('?')[0]; }
@@ -44,19 +44,24 @@
   }
 
   function parseText(doc) {
-    var out = {}, cur = null;
+    var out = {}, links = {}, cur = null;
     var root = doc.querySelector('main') || doc.body;
     root.querySelectorAll('h1,h2,h3,h4,p,li').forEach(function (n) {
-      if (/^H\d$/.test(n.tagName)) { cur = norm(n.textContent); if (cur) out[cur] = out[cur] || []; return; }
+      if (/^H\d$/.test(n.tagName)) { cur = norm(n.textContent); if (cur) { out[cur] = out[cur] || []; links[cur] = links[cur] || []; } return; }
       if (!cur) return;
       if (n.tagName === 'P' && n.closest('li')) return;
+      n.querySelectorAll('a[href]').forEach(function (a) { links[cur].push(a.getAttribute('href')); });
       if (n.tagName === 'LI' && n.querySelector('li')) return;
       n.innerHTML.split(/<br\s*\/?>/i).forEach(function (part) {
         var d = doc.createElement('div'); d.innerHTML = part;
+        // the editor's italic and bold buttons come through as *italic* and **bold**
+        d.querySelectorAll('strong,b').forEach(function (e) { if (e.textContent.trim()) e.textContent = '**' + e.textContent + '**'; });
+        d.querySelectorAll('em,i').forEach(function (e) { if (e.textContent.trim()) e.textContent = '*' + e.textContent + '*'; });
         var t = d.textContent.replace(/\s+/g, ' ').trim();
         if (t) out[cur].push(t);
       });
     });
+    out.__links = links;
     return out;
   }
 
@@ -70,6 +75,7 @@
   function photos(slot) { var d = SC.data; var l = d && d.photos[norm(slot)]; return l && l.length ? l : null; }
   function photo(slot, i) { var l = photos(slot); return l ? l[Math.min(i || 0, l.length - 1)] : null; }
   function lines(field) { var d = SC.data; var l = d && d.text[norm(field)]; return l && l.length ? l : null; }
+  function linksOf(field) { var d = SC.data; var l = d && d.text.__links && d.text.__links[norm(field)]; return l && l.length ? l : null; }
   function text(field) { var l = lines(field); return l ? l.join(' ') : null; }
   function url(p, w) { return p.src + '?format=' + (w || 1500) + 'w'; }
 
