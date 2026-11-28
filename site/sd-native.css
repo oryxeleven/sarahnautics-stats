@@ -94,6 +94,10 @@
 #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b1142050342377a42dac2"] .sqs-html-content h3 { margin: 6px 0 0 !important; font-size: 24px !important; }
 #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b1142050342377a42dac2"] .sqs-html-content p { font-size: 14px; color: var(--sd-mute); margin: 0; }
 
+#collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b1142050342377a42dac2"] .fluid-engine { grid-template-rows: auto !important; grid-auto-rows: auto !important; row-gap: 14px !important; }
+#collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b1142050342377a42dac2"] .fluid-engine .fe-block:nth-child(1) { grid-row-start: 1 !important; grid-row-end: 2 !important; }
+#collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b1142050342377a42dac2"] .fluid-engine .fe-block:nth-child(2) { grid-row-start: 2 !important; grid-row-end: 3 !important; }
+
 /* résumé card */
 #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b02563b3c0873bf3c44d5"] .content-wrapper { padding-top: 72px !important; }
 #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b02563b3c0873bf3c44d5"] .sqs-html-content { background: #fff; border: 1px solid var(--sd-line); border-radius: 28px; padding: 44px 48px; box-shadow: 0 20px 50px -40px rgba(80,40,50,.4); }
