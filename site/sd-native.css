@@ -13,8 +13,8 @@
 #collection-6b0aff3154bab20a5a2322d8 section.page-section .content-wrapper { padding-top: 48px !important; padding-bottom: 48px !important; min-height: 0 !important; }
 #collection-6b0aff3154bab20a5a2322d8 section.page-section .content-wrapper .content { max-width: 1200px; margin: 0 auto; }
 /* text-only sections: rows shrink to the text */
-#collection-6b0aff3154bab20a5a2322d8 section:not([data-section-id="6b0b0177dc211c31b30b8623"]) .fluid-engine { grid-template-rows: auto !important; grid-auto-rows: auto !important; }
-#collection-6b0aff3154bab20a5a2322d8 section:not([data-section-id="6b0b0177dc211c31b30b8623"]) .fluid-engine .fe-block { grid-row-start: 1 !important; grid-row-end: 2 !important; }
+#collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b022eca84fe02d8a1b9af"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b0260be1c49586241dd05"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b025ec5012142a0b872e6"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b025bf5172560ea94f9e3"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b02583b3c0873bf3c44e8"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b02563b3c0873bf3c44d5"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b0253ebf3c86bf684e04a"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b0250ad1ae7371d4840dc"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b024eeb4b447661204ac6"] .fluid-engine { grid-template-rows: auto !important; grid-auto-rows: auto !important; }
+#collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b022eca84fe02d8a1b9af"] .fluid-engine .fe-block, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b0260be1c49586241dd05"] .fluid-engine .fe-block, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b025ec5012142a0b872e6"] .fluid-engine .fe-block, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b025bf5172560ea94f9e3"] .fluid-engine .fe-block, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b02583b3c0873bf3c44e8"] .fluid-engine .fe-block, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b02563b3c0873bf3c44d5"] .fluid-engine .fe-block, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b0253ebf3c86bf684e04a"] .fluid-engine .fe-block, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b0250ad1ae7371d4840dc"] .fluid-engine .fe-block, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b024eeb4b447661204ac6"] .fluid-engine .fe-block { grid-row-start: 1 !important; grid-row-end: 2 !important; }
 
 /* type */
 #collection-6b0aff3154bab20a5a2322d8 .sqs-html-content, #collection-6b0aff3154bab20a5a2322d8 .sqs-html-content p { font-family: Figtree, system-ui, sans-serif !important; color: var(--sd-soft); font-size: 16px; line-height: 1.6; letter-spacing: 0; text-transform: none; }
@@ -122,6 +122,9 @@
 #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b024eeb4b447661204ac6"] .sqs-html-content > p strong { font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.3; }
 #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b024eeb4b447661204ac6"] .sqs-html-content > p a { letter-spacing: 0; text-transform: none; font-size: 16px; }
 #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b024eeb4b447661204ac6"] .sqs-html-content > p:last-child { color: var(--sd-mute); font-size: 14px; }
+
+/* footer */
+#collection-6b0aff3154bab20a5a2322d8 footer, #collection-6b0aff3154bab20a5a2322d8 footer .section-background, #collection-6b0aff3154bab20a5a2322d8 #footer-sections .page-section { background: var(--sd-paper) !important; }
 
 /* phones */
 @media (max-width: 767px) {
