@@ -165,7 +165,7 @@
 
 /* hero: trim rows left empty after the headshot was made smaller (owner, 2026-11-28) */
 @media (min-width: 768px) {
-  #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b0177dc211c31b30b8623"] .fluid-engine { grid-template-rows: repeat(21, minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto)) !important; }
+  #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b0177dc211c31b30b8623"] .fluid-engine { grid-template-rows: ~"repeat(21, minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto))" !important; }
 }
 
 /* representation: agency logos inside the boxes; the footer copies hidden on this page */
