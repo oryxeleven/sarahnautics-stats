@@ -73,6 +73,7 @@ def make(name, extra_css='', news=False):
     html = (FONTS + '\n<style>' + BASE_CSS + extra_css + page_css + '</style>\n'
             + '<div class="sn-block" id="sn-page"><div id="sn-root">' + pre + '</div>'
             + ('<div id="sn-news"></div>' + footer if news else '') + '</div>\n'
+            + f'<script src="{PAGES}/content.js?v={V}" defer></script>\n'
             + f'<script src="{PAGES}/{name}.js?v={V}" defer></script>\n' + (MOVE_NEWS if news else ''))
     open(f'{B}/{name}-injection.html', 'w').write(html)
     print(name, len(html))

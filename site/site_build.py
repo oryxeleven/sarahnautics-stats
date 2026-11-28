@@ -49,8 +49,53 @@ def links(s):
     s = s.replace('<a href="#" class="brand"', '<a href="/" class="brand"')
     return s
 
+def sub1(s, old, new):
+    assert s.count(old) == 1, (s.count(old), old[:80])
+    return s.replace(old, new)
+
+def editable_home(s):
+    """Marks what Sarah can change from her Site Photos and Site Text pages (content.js)."""
+    imgs = [('Sarah sitting on the wing of her pink and purple Cirrus, N89SN', 'mainphoto:0', 2500),
+            ('Portrait of Sarah Daniels', 'aboutphotos:0', 1500), ('Sarah on the wing of a teal Cirrus', 'aboutphotos:1', 1000),
+            ('Sarah on the ramp beside her plane', 'aboutphotos:2', 1000),
+            ('Sarah with N89SN in the hangar', 'homepagehighlights:0', 750), ('Sarah at a private aviation event', 'homepagehighlights:1', 750),
+            ('Sarah speaking on an aviation panel', 'homepagehighlights:2', 750), ('N89SN in the hangar', 'homepagehighlights:3', 750)]
+    for alt, slot, w in imgs:
+        s = sub1(s, f'alt="{alt}"', f'data-sc-img="{slot}" data-sc-w="{w}" alt="{alt}"')
+    s = sub1(s, '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px">', '<div data-sc-each="badges" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px">')
+    s = sub1(s, '<h1 class="hero-h"', '<h1 data-sc-text="headline" class="hero-h"')
+    s = sub1(s, '<p style="margin:0 0 28px;font-size:18px;line-height:1.6;color:#c9c1ea">Sarah Daniels is', '<p data-sc-text="intro" style="margin:0 0 28px;font-size:18px;line-height:1.6;color:#c9c1ea">Sarah Daniels is')
+    s = sub1(s, '>Pilot, creator, performer</h2>', ' data-sc-text="aboutheading">Pilot, creator, performer</h2>')
+    s = sub1(s, '<p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#c9c1ea">Sarah is an instrument-rated', '<div data-sc-each="about"><p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#c9c1ea">Sarah is an instrument-rated')
+    s = sub1(s, 'John Proctor is the Villain.</p>', 'John Proctor is the Villain.</p></div>')
+    s = sub1(s, '<div style="display:flex;gap:10px;flex-wrap:wrap">\n<span style="padding:8px 14px;border-radius:999px;background:#1e1840;font-size:13px;color:#c9c1ea">New York City', '<div data-sc-each="places" style="display:flex;gap:10px;flex-wrap:wrap">\n<span style="padding:8px 14px;border-radius:999px;background:#1e1840;font-size:13px;color:#c9c1ea">New York City')
+    s = s.replace('<div data-sc-each="places" style="display:flex;gap:10px;flex-wrap:wrap">\n', '<div data-sc-each="places" style="display:flex;gap:10px;flex-wrap:wrap">')
+    s = sub1(s, '<div style="display:flex;flex-wrap:wrap;gap:10px">\n<sc-for list="{{brands}}"', '<div data-sc-each="brands" style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{brands}}"')
+    s = sub1(s, '>On the ramp</h2>', ' data-sc-text="homegalleryheading">On the ramp</h2>')
+    s = sub1(s, '>Partner with Sarahnautics</h2>', ' data-sc-text="partnerheading">Partner with Sarahnautics</h2>')
+    s = sub1(s, '<p style="margin:0;font-size:15px;line-height:1.6;color:#c9c1ea">Brand campaigns', '<p data-sc-text="partnertext" style="margin:0;font-size:15px;line-height:1.6;color:#c9c1ea">Brand campaigns')
+    s = sub1(s, '<a href="mailto:skaufman@buchwald.com?subject=Sarah%20Daniels%20inquiry"', '<a data-sc-href="bookingemail" data-sc-fmt="mailto:{}?subject=Sarah%20Daniels%20inquiry" href="mailto:skaufman@buchwald.com?subject=Sarah%20Daniels%20inquiry"')
+    s = sub1(s, '>Email Scott Kaufman</a>', '><span data-sc-text="bookingbutton">Email Scott Kaufman</span></a>')
+    return s
+
+GALLERY_SC = '''
+    const SCD = window.SiteContent;
+    const hs = SCD && SCD.photos('Gallery page: Headshots'), cs = SCD && SCD.photos('Gallery page: Candids');
+    const fromSC = (l, sec, alt) => (l || []).map((p) => ({ src: SCD.url(p, 1500), alt: p.alt || alt, ar: (p.w && p.h) ? p.w + ' / ' + p.h : '2 / 3', pos: Math.round(p.fx * 100) + '% ' + Math.round(p.fy * 100) + '%', sec }));
+    const G = (hs || cs) ? fromSC(hs, 0, 'Headshot of Sarah Daniels').concat(fromSC(cs, 1, 'Sarah Daniels')) : G0;
+    const n = G.length;
+    this._n = n;'''
+
+def editable_gallery(s):
+    s = sub1(s, '    const G = [', '    const G0 = [')
+    s = sub1(s, '    const n = G.length;', GALLERY_SC)
+    s = s.replace("this.setState({ lb: (cur + 1) % n })", "this.setState({ lb: (cur + 1) % this._n })")
+    s = s.replace("this.setState({ lb: (cur + n - 1) % n })", "this.setState({ lb: (cur + this._n - 1) % this._n })")
+    return s
+
 def page(src_name, out_js, drop_footer):
     s = open(f'{PROJ}/{src_name}').read()
+    s = editable_home(s) if src_name == 'Main.dc.html' else editable_gallery(s)
     for bid, url in MAP.items():
         s = s.replace(f'/_blob/{bid}', url)
     assert '/_blob/' not in s, re.findall(r'/_blob/\w+', s)
@@ -64,8 +109,11 @@ def page(src_name, out_js, drop_footer):
     style = re.search(r'<style>(.*?)</style>', helmet, re.S).group(1)
     style = style.replace('body{margin:0;background:#0d0a1f}', '')
     style = re.sub(r'(^|\})\s*a\{', r'\1#sn-root a{', style)
+    rt = RUNTIME.replace('ROOT.replaceChildren(frag);', 'ROOT.replaceChildren(frag);\n  if (window.SiteContent) window.SiteContent.patch(ROOT);')
+    assert 'SiteContent.patch' in rt
+    rt += '\nif (window.SiteContent) window.SiteContent.onChange(function () { render(); });\n'
     js = ('/* Sarahnautics site (built from the redesign mockup). */\n(function () {\n'
-          + 'const TEMPLATE = ' + json.dumps(body) + ';\n' + BASE + '\n' + logic + '\n' + RUNTIME + '\n})();\n')
+          + 'const TEMPLATE = ' + json.dumps(body) + ';\n' + BASE + '\n' + logic + '\n' + rt + '\n})();\n')
     open(f'{REPO}/site/{out_js}', 'w').write(js)
     return style, footer_static
 
