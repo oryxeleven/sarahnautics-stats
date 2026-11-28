@@ -142,6 +142,8 @@
 
 /* phones */
 @media (max-width: 767px) {
+  #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b11b254bab20a5a25107c"] .fluid-engine .fe-block:nth-child(2), #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b1250fd5e3954b3e3f61b"] .fluid-engine .fe-block:nth-child(2), #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b1253842ab15eda3b0738"] .fluid-engine .fe-block:nth-child(2) { grid-row-start: 2 !important; grid-row-end: 3 !important; }
+  #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b11b254bab20a5a25107c"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b1250fd5e3954b3e3f61b"] .fluid-engine, #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b1253842ab15eda3b0738"] .fluid-engine { row-gap: 24px !important; }
   #collection-6b0aff3154bab20a5a2322d8 .sqs-html-content h1 { font-size: 56px !important; }
   #collection-6b0aff3154bab20a5a2322d8 .sqs-html-content h2 { font-size: 36px !important; }
   #collection-6b0aff3154bab20a5a2322d8 section[data-section-id="6b0b022eca84fe02d8a1b9af"] .sqs-html-content { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
