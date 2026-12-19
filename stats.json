@@ -7,25 +7,25 @@
       "followers": 186503,
       "updatedAt": "2026-12-19T07:00:29.165Z"
     },
-    "facebook": {
-      "followers": 85501,
-      "updatedAt": "2026-12-19T07:00:32.869Z"
+    "youtube": {
+      "followers": 48800,
+      "updatedAt": "2026-12-19T07:00:30.325Z"
     },
     "threads": {
       "followers": 19159,
       "updatedAt": "2026-12-19T07:33:20.157Z"
     },
-    "youtube": {
-      "followers": 48800,
-      "updatedAt": "2026-12-19T07:00:30.325Z"
-    },
-    "tiktok": {
-      "followers": 254264,
-      "updatedAt": "2026-12-19T07:00:29.069Z"
+    "facebook": {
+      "followers": 85501,
+      "updatedAt": "2026-12-19T07:00:32.869Z"
     },
     "twitch": {
       "followers": 50288,
       "updatedAt": "2026-12-19T07:00:28.391Z"
+    },
+    "tiktok": {
+      "followers": 254264,
+      "updatedAt": "2026-12-19T07:00:29.069Z"
     }
   }
 }
