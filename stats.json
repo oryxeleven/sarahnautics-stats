@@ -3,10 +3,6 @@
   "updatedAt": "2026-12-20T07:33:53.053Z",
   "source": "https://www.creatorsjet.com/Sarahnautics",
   "platforms": {
-    "youtube": {
-      "followers": 48900,
-      "updatedAt": "2026-12-20T07:00:46.190Z"
-    },
     "facebook": {
       "followers": 85595,
       "updatedAt": "2026-12-20T07:01:08.815Z"
@@ -26,6 +22,10 @@
     "twitch": {
       "followers": 50287,
       "updatedAt": "2026-12-20T07:00:43.883Z"
+    },
+    "youtube": {
+      "followers": 48900,
+      "updatedAt": "2026-12-20T07:00:46.190Z"
     }
   }
 }
