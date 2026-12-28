@@ -1,31 +1,31 @@
 {
-  "total": 649753,
-  "updatedAt": "2026-12-27T07:31:03.708Z",
+  "total": 650618,
+  "updatedAt": "2026-12-28T07:30:28.100Z",
   "source": "https://www.creatorsjet.com/Sarahnautics",
   "platforms": {
-    "youtube": {
-      "followers": 49500,
-      "updatedAt": "2026-12-27T07:00:46.284Z"
-    },
     "instagram": {
-      "followers": 188003,
-      "updatedAt": "2026-12-27T07:00:47.155Z"
-    },
-    "threads": {
-      "followers": 19289,
-      "updatedAt": "2026-12-27T07:31:03.708Z"
+      "followers": 188270,
+      "updatedAt": "2026-12-28T07:00:41.882Z"
     },
     "facebook": {
-      "followers": 86631,
-      "updatedAt": "2026-12-27T07:01:16.300Z"
+      "followers": 86777,
+      "updatedAt": "2026-12-28T07:01:01.606Z"
     },
-    "twitch": {
-      "followers": 50279,
-      "updatedAt": "2026-12-27T07:00:43.759Z"
+    "threads": {
+      "followers": 19295,
+      "updatedAt": "2026-12-28T07:30:28.100Z"
+    },
+    "youtube": {
+      "followers": 49600,
+      "updatedAt": "2026-12-28T07:00:42.265Z"
     },
     "tiktok": {
-      "followers": 256051,
-      "updatedAt": "2026-12-27T07:00:44.260Z"
+      "followers": 256396,
+      "updatedAt": "2026-12-28T07:00:40.841Z"
+    },
+    "twitch": {
+      "followers": 50280,
+      "updatedAt": "2026-12-28T07:00:39.563Z"
     }
   }
 }
