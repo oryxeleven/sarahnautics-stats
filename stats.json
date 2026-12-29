@@ -3,21 +3,17 @@
   "updatedAt": "2026-12-29T07:33:08.016Z",
   "source": "https://www.creatorsjet.com/Sarahnautics",
   "platforms": {
-    "instagram": {
-      "followers": 188475,
-      "updatedAt": "2026-12-29T07:00:45.995Z"
-    },
-    "youtube": {
-      "followers": 49700,
-      "updatedAt": "2026-12-29T07:00:47.072Z"
+    "facebook": {
+      "followers": 86925,
+      "updatedAt": "2026-12-29T07:01:15.518Z"
     },
     "threads": {
       "followers": 19300,
       "updatedAt": "2026-12-29T07:33:08.016Z"
     },
-    "facebook": {
-      "followers": 86925,
-      "updatedAt": "2026-12-29T07:01:15.518Z"
+    "youtube": {
+      "followers": 49700,
+      "updatedAt": "2026-12-29T07:00:47.072Z"
     },
     "tiktok": {
       "followers": 256578,
@@ -26,6 +22,10 @@
     "twitch": {
       "followers": 50279,
       "updatedAt": "2026-12-29T07:00:43.687Z"
+    },
+    "instagram": {
+      "followers": 188475,
+      "updatedAt": "2026-12-29T07:00:45.995Z"
     }
   }
 }
