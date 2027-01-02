@@ -7,25 +7,25 @@
       "followers": 261500,
       "updatedAt": "2027-01-02T07:00:31.381Z"
     },
-    "youtube": {
-      "followers": 50100,
-      "updatedAt": "2027-01-02T07:00:33.015Z"
+    "facebook": {
+      "followers": 87630,
+      "updatedAt": "2027-01-02T07:00:54.224Z"
     },
     "threads": {
       "followers": 19611,
       "updatedAt": "2027-01-02T07:31:44.282Z"
     },
-    "facebook": {
-      "followers": 87630,
-      "updatedAt": "2027-01-02T07:00:54.224Z"
-    },
-    "twitch": {
-      "followers": 50271,
-      "updatedAt": "2027-01-02T07:00:30.044Z"
+    "youtube": {
+      "followers": 50100,
+      "updatedAt": "2027-01-02T07:00:33.015Z"
     },
     "instagram": {
       "followers": 193240,
       "updatedAt": "2027-01-02T07:00:31.015Z"
+    },
+    "twitch": {
+      "followers": 50271,
+      "updatedAt": "2027-01-02T07:00:30.044Z"
     }
   }
 }
